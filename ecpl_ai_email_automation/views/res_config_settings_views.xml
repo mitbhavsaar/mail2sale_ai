@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form_inherit_ai_email" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.ai.email</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="AI API Configuration" string="AI API Configuration" name="ecpl_ai_email_automation">
+                    <block title="AI API Configuration" name="ai_api_config">
+                        <setting help="Enter your Groq API key and model for AI-powered email automation" icon="fa-bolt">
+                            <div class="content-group">
+                                <div class="row mt16">
+                                    <label for="groq_api_key" string="Groq API Token" class="col-lg-3 o_light_label"/>
+                                    <field name="groq_api_key" password="True" placeholder="Enter your Groq API key here"/>
+                                </div>
+                                <div class="row mt16">
+                                    <label for="groq_model" string="Groq Model" class="col-lg-3 o_light_label"/>
+                                    <field name="groq_model" placeholder="e.g. llama-3.3-70b-versatile"/>
+                                </div>
+                                <div class="text-muted mt8">
+                                    <i class="fa fa-info-circle"/> Get your API key from 
+                                    <a href="https://console.groq.com/keys" target="_blank">Groq Console</a>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

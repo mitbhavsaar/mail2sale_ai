@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Server Action for AI Extraction (manual UI trigger only) -->
+        <!-- NOTE: Auto-trigger is now handled directly in SaleOrder.message_new()
+             to ensure the email body is available at extraction time.
+             This action is kept for manual re-processing from the UI. -->
+        <record id="action_ai_email_extraction" model="ir.actions.server">
+            <field name="name">AI Email Extraction: Re-process requirements</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="binding_model_id" ref="sale.model_sale_order"/>
+            <field name="binding_view_types">list,form</field>
+            <field name="state">code</field>
+            <field name="code">
+# Manual re-trigger: reads email from chatter (for UI button / action menu)
+for record in records:
+    record._action_ai_extract_requirements()
+            </field>
+        </record>
+
+        <!-- Automation Rule: disabled to avoid double-execution.
+             The trigger is now in message_new() which fires before on_create
+             and has direct access to the email body via msg_dict. -->
+        <record id="rule_ai_email_extraction" model="base.automation">
+            <field name="name">AI Email Extraction (disabled - handled in message_new)</field>
+            <field name="model_id" ref="sale.model_sale_order"/>
+            <field name="trigger">on_create</field>
+            <field name="action_server_ids" eval="[(4, ref('action_ai_email_extraction'))]"/>
+            <field name="active" eval="False"/>
+        </record>
+    </data>
+</odoo>
